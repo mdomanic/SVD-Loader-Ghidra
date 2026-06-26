@@ -1,6 +1,13 @@
-# SVD-Loader for Ghidra
+# SVD-Loader for Ghidra (Python 3 fork)
 
-[For more information, read our blog post.](https://leveldown.de/blog/svd-loader/)
+> **Fork note:** This is a community fork of
+> [leveldown-security/SVD-Loader-Ghidra](https://github.com/leveldown-security/SVD-Loader-Ghidra)
+> updated to run under **Ghidra's Python 3 (PyGhidra)** interpreter. The upstream
+> targeted Jython 2.7 and fails on modern PyGhidra. Behavior is otherwise unchanged.
+> See [`CHANGES.md`](CHANGES.md). License remains **GPLv3**; all credit to the original
+> authors (Thomas Roth, Ryan Pavlik) and to Paul Osborne for the vendored cmsis-svd.
+
+[For more information, read the original blog post.](https://leveldown.de/blog/svd-loader/)
 
 ## Installation
 

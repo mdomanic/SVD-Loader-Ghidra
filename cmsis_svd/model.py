@@ -13,6 +13,10 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 #
+# MODIFIED 2026-06 (Python 3 port): replaced Python-2-only constructs for use
+# under Ghidra's Python 3 (PyGhidra): xrange -> range (register-array expansion),
+# dict.iteritems() -> dict.items(). Original (c) 2015 Paul Osborne (Apache-2.0).
+#
 import json
 
 # Sentinel value for lookup where None might be a valid value
@@ -51,7 +55,7 @@ class SVDJSONEncoder(json.JSONEncoder):
     def default(self, obj):
         if isinstance(obj, SVDElement):
             eldict = {}
-            for k, v in obj.iteritems():
+            for k, v in obj.items():
                 if k in TO_DICT_SKIP_KEYS:
                     continue
                 if k.startswith("_"):
@@ -209,7 +213,7 @@ class SVDRegisterArray(SVDElement):
 
     @property
     def registers(self):
-        for i in xrange(self.dim):
+        for i in range(self.dim):
             reg = SVDRegister(
                 name=self.name % self.dim_indices[i],
                 fields=self._fields,
@@ -426,7 +430,7 @@ class SVDRegisterClusterArray(SVDElement):
 
     @property
     def registers(self):
-        for i in xrange(self.dim):
+        for i in range(self.dim):
             for reg in self._register:
                 yield self.updated_register(reg, self, i)
             for cluster in self._cluster:
